@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { signOut } from "@/app/actions/auth";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { getCampaignForUser } from "@/lib/campaigns/data";
 import Image from "next/image";
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 
 export default async function DashboardPage() {
   const user = await getAuthenticatedUser();
@@ -21,13 +21,7 @@ export default async function DashboardPage() {
 
   return (
     <main className="dashboard-page">
-      <aside className="workspace-sidebar">
-        <Link className="brand-lockup" href="/dashboard"><span className="brand-mark" aria-hidden="true">s</span><span>socially</span></Link>
-        <div className="workspace-switcher"><span className="workspace-switcher-icon">{initial}</span><span><small>WORKSPACE</small><b>{campaign.name}</b></span><span className="workspace-chevron">⌄</span></div>
-        <span className="workspace-nav-label">MENU</span>
-        <Link className="workspace-nav-item is-active" href="/dashboard"><span className="workspace-nav-icon">▦</span>Overview<span className="workspace-nav-indicator" /></Link>
-        <div className="sidebar-bottom-card"><span className="sidebar-spark">✦</span><b>Your workspace is ready</b><p>Your campaign and AI office are set up. You’re all set to start creating.</p></div>
-      </aside>
+      <DashboardSidebar campaignName={campaign.name} />
 
       <div className="workspace-main">
         <header className="workspace-topbar">
